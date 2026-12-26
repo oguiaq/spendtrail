@@ -1,28 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-public-sans), system-ui, sans-serif;
-  --font-display: var(--font-gabarito), system-ui, sans-serif;
+  --font-sans: var(--font-host-grotesk), system-ui, sans-serif;
 
-  --color-fundo: #eef3f8;
-  --color-papel: #ffffff;
-  --color-tinta: #16263b;
-  --color-tinta-suave: #4b5c72;
-  --color-destaque: #0e5a78;
+  --color-fundo: #ffffff;
+  --color-tinta: #000000;
+  --color-tinta-suave: #595959;
+  --color-linha: #dedede;
 
-  /* Cada categoria usa a cor de uma cédula do real. */
-  --color-transporte: #3f6fa8; /* R$ 2 */
-  --color-assinaturas: #7c5295; /* R$ 5 */
-  --color-lazer: #c2455a; /* R$ 10 */
-  --color-mercado: #d99a1e; /* R$ 20 */
-  --color-moradia: #8a6642; /* R$ 50 */
-  --color-saude: #2b93a8; /* R$ 100 */
-  --color-outros: #7a7f8c; /* R$ 200 */
+  --color-moradia: #3282f0;
+  --color-mercado: #42d1aa;
+  --color-transporte: #eca250;
+  --color-lazer: #dc4fa1;
+  --color-saude: #649036;
+  --color-assinaturas: #c3a3f6;
+  --color-outros: #b4b8bf;
 }
 
 @layer base {
   :focus-visible {
-    outline: 3px solid var(--color-destaque);
-    outline-offset: 3px;
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
