@@ -10,3 +10,5 @@ playwright-report
 examples
 tests
 *.md
+**/*.ofx
+**/*.csv
