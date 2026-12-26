@@ -85,7 +85,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # O runner já traz as bibliotecas do Chrome: dispensa o --with-deps, que é lento.
+      - run: npx playwright install --only-shell chromium
+        timeout-minutes: 3
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v7
         if: failure()
