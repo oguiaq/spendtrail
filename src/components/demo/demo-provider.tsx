@@ -50,7 +50,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 export function DemoNotice() {
   const isChanged = useDemoState() !== INITIAL_DEMO_STATE;
   return (
-    <div className="bg-assinaturas text-black">
+    <aside aria-label="Aviso" className="bg-assinaturas text-black">
       <p className="mx-auto flex min-h-11 max-w-[100rem] flex-wrap items-center gap-x-4 px-5 py-2 sm:px-8">
         Dados inventados. Pode mexer à vontade.
         {isChanged && (
@@ -63,6 +63,6 @@ export function DemoNotice() {
           </button>
         )}
       </p>
-    </div>
+    </aside>
   );
 }
