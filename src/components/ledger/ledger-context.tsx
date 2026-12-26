@@ -17,9 +17,11 @@ export type LedgerActions = {
 };
 
 export type LedgerValue = {
-  transactions: LedgerTransaction[];
-  rules: LedgerRule[];
+  transactions: readonly LedgerTransaction[];
+  rules: readonly LedgerRule[];
   actions: LedgerActions;
+  /** AAAA-MM-DD. Decide se o mês ainda está em andamento. */
+  today: string;
   /** Início dos endereços: vazio no app local e "/demo" na demonstração. */
   basePath: "" | "/demo";
 };

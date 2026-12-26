@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { LedgerProvider } from "@/components/ledger/ledger-context";
 import { Shell } from "@/components/shell/shell";
+import { todayInBrazil } from "@/core/dates";
 import { getDb } from "@/server/db";
 import { loadLedger } from "@/server/ledger";
 import { requireLocal } from "@/server/require-local";
@@ -12,6 +13,7 @@ import {
 } from "./ledger-actions";
 
 const ITEMS = [
+  { href: "/painel", label: "Painel" },
   { href: "/transacoes", label: "Transações" },
   { href: "/regras", label: "Regras" },
   { href: "/importar", label: "Importar" },
@@ -29,7 +31,13 @@ export default async function LocalLayout({ children }: { children: ReactNode })
   await requireLocal();
   const { transactions, rules } = await loadLedger(getDb());
   return (
-    <LedgerProvider transactions={transactions} rules={rules} actions={ACTIONS} basePath="">
+    <LedgerProvider
+      transactions={transactions}
+      rules={rules}
+      actions={ACTIONS}
+      today={todayInBrazil()}
+      basePath=""
+    >
       <Shell items={ITEMS}>{children}</Shell>
     </LedgerProvider>
   );

@@ -114,8 +114,8 @@ export function ImportFlow({ accountNames }: { accountNames: string[] }) {
           {count(done.importedCount)} {done.importedCount === 1 ? "importada" : "importadas"}
         </h1>
         <div className="flex flex-wrap items-center gap-6">
-          <Link href={`/transacoes?mes=${monthOf(done.lastDate)}`} className="botao">
-            Ver as transações
+          <Link href={`/painel?mes=${monthOf(done.lastDate)}`} className="botao">
+            Ver o painel
           </Link>
           <button type="button" onClick={reset} className="vinculo">
             Importar outro arquivo
