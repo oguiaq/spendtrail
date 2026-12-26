@@ -53,6 +53,18 @@ npm run dev
 
 Antes do primeiro teste de integração, rode `npm run db:deploy:test` para criar as tabelas no banco de testes.
 
+## Arquitetura
+
+```mermaid
+flowchart LR
+  app["Telas<br/>src/app e src/components"] --> core["Núcleo: funções puras<br/>src/core"]
+  app --> demo["Dados de exemplo<br/>src/demo"]
+  demo --> core
+  server["Acesso ao banco<br/>src/server"] --> db[("PostgreSQL")]
+```
+
+As setas mostram quem depende de quem. O núcleo não depende de ninguém, por isso é testado sem navegador nem banco. As telas ainda não usam o banco: essa ligação chega com a importação.
+
 ## Decisões até aqui
 
 - **Centavos inteiros.** Os valores nunca passam por ponto flutuante. Em troca, a leitura e a formatação trabalham com o texto do número.
