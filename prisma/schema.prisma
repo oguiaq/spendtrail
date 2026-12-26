@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Category {
+  MERCADO
+  TRANSPORTE
+  MORADIA
+  LAZER
+  ASSINATURAS
+  SAUDE
+  OUTROS
+}
+
+enum CategorySource {
+  /// Definida pelas regras de palavra-chave.
+  AUTO
+  /// Corrigida pelo usuário.
+  MANUAL
+}
+
+model Account {
+  id           String        @id @default(cuid())
+  name         String        @unique
+  transactions Transaction[]
+}
+
+model Transaction {
+  id             String         @id @default(cuid())
+  accountId      String
+  account        Account        @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  /// Só a data, sem hora: evita que o fuso horário mude a compra de dia.
+  date           DateTime       @db.Date
+  description    String
+  /// Centavos inteiros. Negativo é gasto, positivo é entrada.
+  amountCents    Int
+  category       Category       @default(OUTROS)
+  categorySource CategorySource @default(AUTO)
+  /// Fora dos totais: transferência entre contas ou pagamento de fatura.
+  ignored        Boolean        @default(false)
+  /// Impressão digital que impede importar a mesma transação duas vezes.
+  fingerprint    String
+  createdAt      DateTime       @default(now())
+
+  @@unique([accountId, fingerprint])
+  @@index([date])
+}
+
+/// Regras criadas pelo usuário. As regras padrão ficam no código.
+model CategoryRule {
+  id        String   @id @default(cuid())
+  /// Normalizada: sem acento e em minúsculas.
+  keyword   String   @unique
+  category  Category
+  createdAt DateTime @default(now())
+}
