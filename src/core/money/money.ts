@@ -30,13 +30,17 @@ export function parseCents(text: string, format: AmountFormat): ParseCentsResult
   const normalized = text.trim().replace(/[\u2212\u2013]/g, "-");
   if (normalized === "") return { ok: false, reason: "empty" };
 
+  // Extratos marcam o gasto de várias formas: "-10,00", "10,00-", "10,00 D" e "(10,00)".
+  const parentheses = /^\((.*)\)$/.exec(normalized);
+  const suffix = /\s*([+\-DC])$/i.exec(normalized);
+  const body = parentheses?.[1] ?? normalized.slice(0, suffix?.index);
+
   // O sinal pode vir antes ou depois do símbolo: "-R$ 10,00" ou "R$ -10,00".
   // Espaço só é aceito aqui: em "10 50", juntar os números daria R$ 1.050,00.
-  const prefix = /^([+-]?)\s*(?:R\$\s*)?([+-]?)\s*/i.exec(normalized);
-  const before = prefix?.[1] ?? "";
-  const after = prefix?.[2] ?? "";
-  if (before && after) return { ok: false, reason: "invalid" };
-  const digits = normalized.slice(prefix?.[0].length ?? 0);
+  const prefix = /^([+-]?)\s*(?:R\$\s*)?([+-]?)\s*/i.exec(body);
+  const signs = [parentheses && "-", prefix?.[1], prefix?.[2], suffix?.[1]].filter(Boolean);
+  if (signs.length > 1) return { ok: false, reason: "invalid" };
+  const digits = body.slice(prefix?.[0].length ?? 0);
 
   const match = PATTERNS[format].exec(digits);
   if (!match) return { ok: false, reason: "invalid" };
@@ -46,7 +50,7 @@ export function parseCents(text: string, format: AmountFormat): ParseCentsResult
   const cents = Number.parseInt(reais + fraction, 10);
   if (cents > MAX_CENTS) return { ok: false, reason: "out-of-range" };
 
-  const isNegative = before === "-" || after === "-";
+  const isNegative = /^[-D]$/i.test(signs[0] ?? "");
   // Sem esta condição, "-0,00" viraria -0.
   return { ok: true, cents: isNegative && cents !== 0 ? -cents : cents };
 }
