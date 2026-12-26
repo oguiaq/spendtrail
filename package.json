@@ -23,6 +23,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
+    "db:deploy:test": "prisma migrate deploy --config prisma.test.config.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

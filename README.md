@@ -47,11 +47,7 @@ npm run dev
 | `npm run lint`             | Regras de código, incluindo a separação entre núcleo e interface |
 | `npm run typecheck`        | Checagem de tipos                                                |
 
-Antes do primeiro teste de integração, crie as tabelas no banco de testes, com `DATABASE_URL` apontando para `spendtrail_test`:
-
-```bash
-DATABASE_URL="postgresql://spendtrail:spendtrail@localhost:5432/spendtrail_test" npm run db:deploy
-```
+Antes do primeiro teste de integração, rode `npm run db:deploy:test` para criar as tabelas no banco de testes.
 
 ## Privacidade
 

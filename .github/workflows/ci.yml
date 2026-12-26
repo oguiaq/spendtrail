@@ -69,7 +69,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Aplicar migrações
-        run: npm run db:deploy
+        run: npm run db:deploy:test
       - name: Conferir se as migrações batem com o schema.prisma
         run: npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
       - run: npm run test:integration
