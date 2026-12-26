@@ -18,11 +18,15 @@ FROM deps AS build
 COPY . .
 RUN npx prisma generate && BUILD_STANDALONE=1 npm run build
 
+# O Next só copia a pasta public se ela existir; aqui, ela sempre existe.
+RUN mkdir -p public
+
 # Imagem final: só o servidor gerado, sem código-fonte nem ferramentas.
 FROM base AS app
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]

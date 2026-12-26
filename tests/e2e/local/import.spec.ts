@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { undoAllImports } from "./helpers";
 
@@ -39,6 +40,8 @@ test("lê um CSV com problemas, explica cada um e importa o resto", async ({ pag
   await expect(page.getByLabel("O que é a coluna Histórico")).toHaveValue("description");
   await expect(page.getByText("Linha 8: “31/02/2026” não é uma data válida.")).toBeVisible();
   await expect(page.getByText("Linha 12: a descrição está vazia.")).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
 
   await page.getByLabel("De qual conta é este extrato?").fill("Conta com erros");
   await page.getByRole("button", { name: "Conferir transações" }).click();

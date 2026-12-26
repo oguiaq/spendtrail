@@ -105,5 +105,7 @@ jobs:
       - run: docker compose up --build --detach
       - name: Conferir se a página responde
         run: curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-all-errors http://localhost:3000 | grep --quiet Spendtrail
+      - name: Conferir se o app lê o banco
+        run: curl --fail --silent --show-error http://localhost:3000/painel | grep --quiet "Falta só o extrato"
       - if: failure()
         run: docker compose logs
