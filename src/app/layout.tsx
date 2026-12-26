@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-dvh bg-fundo font-sans text-tinta antialiased">
         <a
           href="#conteudo"
-          className="bg-destaque sr-only text-white focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:px-4 focus:py-2"
+          className="sr-only bg-tinta text-fundo focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-30 focus:px-4 focus:py-2"
         >
           Pular para o conteúdo
         </a>
