@@ -15,9 +15,9 @@ const read = (text: string, changes: Partial<ColumnMapping> = {}) => {
 };
 
 describe("arquivos de exemplo", () => {
-  it("lê a fatura e inverte o sinal quando pedido", () => {
+  it("reconhece a fatura e trata valor positivo como gasto", () => {
     const text = decodeStatement(readFileSync("examples/fatura-cartao.csv"));
-    const { entries, errors } = read(text, { invertSign: true });
+    const { entries, errors } = read(text);
     expect(errors).toEqual([]);
     expect(entries).toHaveLength(8);
     expect(entries[0]).toEqual({
@@ -66,6 +66,25 @@ describe("suggestMapping", () => {
     );
     expect(mapping.amountFormat).toBe("intl");
     expect(read("date,title,amount\n2026-03-01,Padaria,12.50").entries[0]?.amountCents).toBe(1_250);
+  });
+});
+
+describe("palpite de fatura de cartão", () => {
+  const file = (...amounts: string[]) =>
+    ["Data;Descrição;Valor", ...amounts.map((amount) => `01/03/2026;COMPRA;${amount}`)].join("\n");
+
+  it("aceita um pagamento negativo entre as compras", () => {
+    expect(open(file("10,00", "20,00", "30,00", "-60,00")).mapping.invertSign).toBe(true);
+  });
+
+  it("não confunde com um extrato de conta", () => {
+    expect(open(file("5.000,00", "-20,00", "-30,00")).mapping.invertSign).toBe(false);
+    expect(open(file("5.000,00")).mapping.invertSign).toBe(false);
+  });
+
+  it("obedece à escolha do usuário", () => {
+    const { entries } = read(file("10,00", "20,00", "30,00"), { invertSign: false });
+    expect(entries.map(({ amountCents }) => amountCents)).toEqual([1_000, 2_000, 3_000]);
   });
 });
 

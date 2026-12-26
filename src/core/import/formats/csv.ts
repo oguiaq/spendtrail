@@ -158,13 +158,22 @@ export function suggestMapping({ columns, rows }: Table): ColumnMapping {
   });
 
   const amounts = sample.map(({ cells }) => cells[amount] ?? "");
-  return {
-    date,
-    description,
-    amount,
-    amountFormat: detectAmountFormat(amounts),
-    invertSign: false,
-  };
+  const amountFormat = detectAmountFormat(amounts);
+  const invertSign = looksLikeCardBill(titles, amounts, amountFormat);
+  return { date, description, amount, amountFormat, invertSign };
+}
+
+/**
+ * Fatura de cartão: quase tudo é positivo, menos pagamentos e estornos, e não há
+ * coluna de saldo. É só um palpite, que a tela mostra para o usuário confirmar.
+ */
+function looksLikeCardBill(titles: string[], amounts: string[], format: AmountFormat): boolean {
+  if (amounts.length < 3 || titles.some((title) => /\bsaldo\b/.test(title))) return false;
+  const positive = amounts.filter((text) => {
+    const amount = parseCents(text, format);
+    return amount.ok && amount.cents > 0;
+  });
+  return positive.length / amounts.length >= 0.7;
 }
 
 const AMOUNT_PROBLEMS = {
