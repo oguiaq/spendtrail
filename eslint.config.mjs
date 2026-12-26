@@ -48,6 +48,7 @@ export default defineConfig([
     },
   },
   globalIgnores([
+    ".data/**",
     ".next/**",
     "coverage/**",
     "next-env.d.ts",
