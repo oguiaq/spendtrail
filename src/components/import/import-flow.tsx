@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { checkImportAction, saveImportAction } from "@/app/(local)/importar/actions";
+import { monthOf } from "@/core/dates";
 import { decodeStatement } from "@/core/import/decode";
 import { type OpenedStatement, openStatement } from "@/core/import/formats";
 import { type ColumnMapping, readMappedTable, suggestMapping } from "@/core/import/formats/csv";
@@ -111,9 +113,14 @@ export function ImportFlow({ accountNames }: { accountNames: string[] }) {
         <h1 ref={resultRef} tabIndex={-1} className="titulo outline-none">
           {count(done.importedCount)} {done.importedCount === 1 ? "importada" : "importadas"}
         </h1>
-        <button type="button" onClick={reset} className="botao">
-          Importar outro arquivo
-        </button>
+        <div className="flex flex-wrap items-center gap-6">
+          <Link href={`/transacoes?mes=${monthOf(done.lastDate)}`} className="botao">
+            Ver as transações
+          </Link>
+          <button type="button" onClick={reset} className="vinculo">
+            Importar outro arquivo
+          </button>
+        </div>
       </div>
     );
   }

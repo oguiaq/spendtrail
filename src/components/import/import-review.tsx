@@ -1,6 +1,11 @@
 "use client";
 
 import { Amount } from "@/components/amount";
+import { CATEGORY_COLORS } from "@/components/category-colors";
+import { useLedger } from "@/components/ledger/ledger-context";
+import { CATEGORY_LABELS } from "@/core/categories";
+import { shouldIgnore } from "@/core/categorize/ignore";
+import { categorize } from "@/core/categorize/rules";
 import { shortDate } from "@/core/dates";
 import type { EntryStatus } from "@/core/import/plan";
 import type { StatementEntry } from "@/core/import/statement";
@@ -42,7 +47,7 @@ export function ImportReview({ entries, chosen, onToggle }: Props) {
             <ul className="mt-2 divide-y divide-linha border-y border-linha">
               {group.map((entry) => (
                 <li key={entry.index}>
-                  <label className="grid min-h-12 grid-cols-[auto_3.25rem_minmax(0,1fr)_auto] items-center gap-x-3 py-2 not-has-checked:text-tinta-suave">
+                  <label className="grid min-h-12 grid-cols-[auto_3.25rem_minmax(0,1fr)_auto] items-center gap-x-3 py-2 not-has-checked:text-tinta-suave sm:grid-cols-[auto_3.25rem_minmax(0,1fr)_9rem_8rem]">
                     <input
                       type="checkbox"
                       checked={chosen.has(entry.index)}
@@ -53,7 +58,8 @@ export function ImportReview({ entries, chosen, onToggle }: Props) {
                     <span className="truncate font-mono text-[0.8125rem]" title={entry.description}>
                       {entry.description}
                     </span>
-                    <span className="text-lg tabular-nums">
+                    <Destination entry={entry} />
+                    <span className="text-right text-lg tabular-nums max-sm:col-start-4 max-sm:row-start-1">
                       <Amount cents={entry.amountCents} />
                     </span>
                   </label>
@@ -64,5 +70,20 @@ export function ImportReview({ entries, chosen, onToggle }: Props) {
         );
       })}
     </div>
+  );
+}
+
+/** Mostra onde a transação vai parar, com as mesmas regras que o servidor aplica. */
+function Destination({ entry }: { entry: ReviewEntry }) {
+  const { rules } = useLedger();
+  const className = "max-sm:col-span-2 max-sm:col-start-3 max-sm:row-start-2";
+  if (shouldIgnore(entry.description)) return <span className={className}>Fora das contas</span>;
+  if (entry.amountCents > 0) return <span className={className}>Entrada</span>;
+  const category = categorize(entry.description, rules);
+  return (
+    <span className={`flex items-center gap-2 ${className}`}>
+      <span aria-hidden="true" className={`size-3 rounded-xs ${CATEGORY_COLORS[category]}`} />
+      {CATEGORY_LABELS[category]}
+    </span>
   );
 }

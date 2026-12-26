@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={hostGrotesk.variable}>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={hostGrotesk.variable}>
       <body className="min-h-dvh bg-fundo font-sans text-tinta antialiased">
         <a
           href="#conteudo"

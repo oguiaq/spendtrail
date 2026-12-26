@@ -1,7 +1,14 @@
 import { expect, test } from "@playwright/test";
+import { undoAllImports } from "./helpers";
 
 // Os testes deste arquivo dividem o banco e rodam em ordem.
 test.describe.configure({ mode: "serial" });
+
+test.beforeAll(async ({ browser }) => {
+  const page = await browser.newPage();
+  await undoAllImports(page);
+  await page.close();
+});
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/importar");
