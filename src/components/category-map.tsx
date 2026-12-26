@@ -49,7 +49,7 @@ function Blocks({
         <span className="absolute inset-0 flex items-center justify-between gap-2 overflow-hidden px-3 lg:flex-col lg:items-start lg:p-4">
           <span className="font-medium lg:text-lg">{CATEGORY_LABELS[category]}</span>
           <span className={depth <= 2 ? "text-xl lg:text-4xl lg:tracking-tight" : "text-xl"}>
-            <Amount cents={cents} />
+            <Amount cents={cents} large />
           </span>
         </span>
       </button>

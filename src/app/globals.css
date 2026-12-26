@@ -7,6 +7,8 @@
   --color-tinta: #000000;
   --color-tinta-suave: #595959;
   --color-linha: #dedede;
+  --color-realce: #f2f2f2;
+  --color-erro: #b3261e;
 
   --color-moradia: #3282f0;
   --color-mercado: #42d1aa;
@@ -18,9 +20,37 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  /* As cores das categorias não mudam: elas contrastam com o preto do fundo
+     escuro tanto quanto com o texto preto escrito sobre elas. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-fundo: #000000;
+      --color-tinta: #ffffff;
+      --color-tinta-suave: #a8a8a8;
+      --color-linha: #333333;
+      --color-realce: #1c1c1c;
+      --color-erro: #ff8a80;
+    }
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-tinta);
     outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  select,
+  summary,
+  label:has(input[type="checkbox"]) {
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--color-tinta);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -28,4 +58,71 @@
       scroll-behavior: smooth;
     }
   }
+}
+
+@utility botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--color-tinta);
+  border-radius: var(--radius-md);
+  background: var(--color-tinta);
+  color: var(--color-fundo);
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background: var(--color-fundo);
+    color: var(--color-tinta);
+  }
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+@utility botao-contorno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--color-tinta);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background: var(--color-tinta);
+    color: var(--color-fundo);
+  }
+}
+
+@utility campo {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-tinta);
+  border-radius: var(--radius-md);
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+
+  &::placeholder {
+    color: var(--color-tinta-suave);
+  }
+}
+
+@utility vinculo {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+@utility titulo {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }

@@ -22,7 +22,7 @@ export default function HomePage() {
       <main id="conteudo" tabIndex={-1} className="pt-6 pb-16 outline-none">
         <div className="mb-8 grid items-end gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(20rem,1fr)]">
           <h1 className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.08] font-semibold tracking-[-0.04em]">
-            Março custou <Amount cents={totalSpending(spending)} />
+            Março custou <Amount cents={totalSpending(spending)} large />
           </h1>
           <div className="space-y-3 leading-relaxed">
             <p>

@@ -16,6 +16,9 @@ export default defineConfig({
           name: "integration",
           environment: "node",
           include: ["tests/integration/**/*.test.ts"],
+          globalSetup: "tests/integration/global-setup.ts",
+          // Os arquivos dividem o mesmo banco.
+          fileParallelism: false,
         },
       },
     ],

@@ -11,6 +11,9 @@ coverage/
 test-results/
 playwright-report/
 
+# banco embutido, com os dados reais de quem usa o app localmente
+.data/
+
 # segredos: só o modelo entra no repositório
 .env*
 !.env.example

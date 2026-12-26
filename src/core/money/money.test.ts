@@ -25,6 +25,12 @@ describe("parseCents no formato brasileiro", () => {
     ["R$\u00a045,90", 4_590],
     ["\u221245,90", -4_590],
     ["  45,90  ", 4_590],
+    ["1.234,56-", -123_456],
+    ["45,90 D", -4_590],
+    ["45,90 C", 4_590],
+    ["45,90d", -4_590],
+    ["(1.234,56)", -123_456],
+    ["(R$ 45,90)", -4_590],
   ])("lê %j como %i centavos", (text, cents) => {
     expect(parseCents(text, "br")).toEqual({ ok: true, cents });
   });
@@ -41,7 +47,12 @@ describe("parseCents no formato brasileiro", () => {
     "--10,00",
     "-R$ -10,00",
     "-",
-    "10,00 D",
+    "-10,00-",
+    "-10,00 D",
+    "(-10,00)",
+    "10,00 X",
+    "D",
+    "()",
   ])("recusa %j em vez de adivinhar", (text) => {
     expect(parseCents(text, "br")).toEqual({ ok: false, reason: "invalid" });
   });
