@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-@theme {
+/* static: os gráficos usam as cores por var(), que o Tailwind não enxerga. */
+@theme static {
   --font-sans: var(--font-host-grotesk), system-ui, sans-serif;
 
   --color-fundo: #ffffff;

@@ -7,11 +7,11 @@ import { filterTransactions, type TransactionFilter } from "@/core/ledger";
 import { RuleOffer } from "./rule-offer";
 import { TransactionRow } from "./transaction-row";
 
-const PAGE_SIZE = 100;
+type Props = { filter: TransactionFilter; pageSize?: number };
 
-export function TransactionList({ filter }: { filter: TransactionFilter }) {
+export function TransactionList({ filter, pageSize = 100 }: Props) {
   const { transactions } = useLedger();
-  const [limit, setLimit] = useState(PAGE_SIZE);
+  const [limit, setLimit] = useState(pageSize);
   const [corrected, setCorrected] = useState<{ id: string; category: Category } | null>(null);
 
   // A compra recém-corrigida continua na lista, mesmo que saia do filtro. Sem
@@ -48,10 +48,10 @@ export function TransactionList({ filter }: { filter: TransactionFilter }) {
       {visible.length > limit && (
         <button
           type="button"
-          onClick={() => setLimit(limit + PAGE_SIZE)}
+          onClick={() => setLimit(limit + pageSize)}
           className="mt-6 botao-contorno"
         >
-          Mostrar mais {Math.min(PAGE_SIZE, visible.length - limit)}
+          Mostrar mais {Math.min(pageSize, visible.length - limit)}
         </button>
       )}
     </>

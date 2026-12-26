@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Amount } from "@/components/amount";
 import { CATEGORY_COLORS } from "@/components/category-colors";
-import { CategoryMap } from "@/components/category-map";
+import { CategoryMap } from "@/components/dashboard/category-map";
 import { type Category, CATEGORY_LABELS } from "@/core/categories";
 import { type ReportTransaction, spendingByCategory } from "@/core/reports/spending";
 
