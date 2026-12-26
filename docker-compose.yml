@@ -1,0 +1,44 @@
+# As portas abrem só em 127.0.0.1: o app não tem login, então nem o painel
+# nem o banco devem ficar visíveis para outros aparelhos da rede.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: spendtrail
+      POSTGRES_PASSWORD: spendtrail
+      POSTGRES_DB: spendtrail
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Pelo endereço de rede: durante a criação do banco, só o socket responde.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U spendtrail -d spendtrail"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: .
+      target: migrate
+    environment: &database
+      DATABASE_URL: postgresql://spendtrail:spendtrail@db:5432/spendtrail
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build:
+      context: .
+      target: app
+    environment: *database
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:
