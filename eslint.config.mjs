@@ -11,6 +11,7 @@ export default defineConfig([
     // Protege a arquitetura: o núcleo são funções puras e não conhece
     // interface, framework nem banco de dados.
     files: ["src/core/**"],
+    ignores: ["**/*.test.ts"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -32,9 +33,18 @@ export default defineConfig([
               ],
               message: "src/core não pode depender de interface, framework ou banco de dados.",
             },
+            {
+              regex: "^(\\.\\./)+(app|components|demo|generated|server)(/|$)",
+              message: "src/core não pode importar outras camadas, nem por caminho relativo.",
+            },
+            {
+              regex: "^(node:.*|fs|pg)$",
+              message: "src/core também roda no navegador: não pode ler arquivos nem o banco.",
+            },
           ],
         },
       ],
+      "no-restricted-globals": ["error", { name: "fetch", message: "src/core não acessa a rede." }],
     },
   },
   globalIgnores([
