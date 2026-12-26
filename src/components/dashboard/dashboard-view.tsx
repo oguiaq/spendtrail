@@ -121,7 +121,7 @@ export function DashboardView() {
               </Link>
             )}
           </div>
-          <TransactionList key={month} filter={{ month, group: category }} pageSize={12} />
+          <TransactionList key={month} filter={{ month, group: category }} pageSize={8} />
         </section>
       </div>
 

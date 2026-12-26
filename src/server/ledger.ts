@@ -88,3 +88,7 @@ export async function addRule(
 export async function removeRule(db: PrismaClient, id: string) {
   await db.categoryRule.deleteMany({ where: { id } });
 }
+
+export async function hasTransactions(db: PrismaClient): Promise<boolean> {
+  return (await db.transaction.findFirst({ select: { id: true } })) !== null;
+}
