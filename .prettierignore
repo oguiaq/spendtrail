@@ -1,0 +1,9 @@
+.next/
+coverage/
+examples/
+next-env.d.ts
+package-lock.json
+playwright-report/
+prisma/migrations/
+src/generated/
+test-results/
