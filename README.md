@@ -6,6 +6,10 @@
 
 O extrato do banco é uma lista de descrições confusas, como `COMPRA CARTAO 1234 MERCADO XYZ`. O Spendtrail lê esse arquivo e mostra quanto você gastou, com o quê e o que mudou em relação ao mês anterior.
 
+![Tela inicial: o total de março, um mapa com os gastos por categoria e a lista de compras](docs/tela-inicial.png)
+
+_Todos os dados da imagem são inventados._
+
 ## Andamento
 
 O projeto está em construção, uma etapa por vez.
@@ -48,6 +52,15 @@ npm run dev
 | `npm run typecheck`        | Checagem de tipos                                                |
 
 Antes do primeiro teste de integração, rode `npm run db:deploy:test` para criar as tabelas no banco de testes.
+
+## Decisões até aqui
+
+- **Centavos inteiros.** Os valores nunca passam por ponto flutuante. Em troca, a leitura e a formatação trabalham com o texto do número.
+- **Núcleo separado.** `src/core` só tem funções puras, e o lint impede que ele importe interface, framework ou banco.
+- **Mapa de blocos na tela inicial.** Mostra proporção melhor do que uma lista, mas não a evolução no tempo, que terá um gráfico próprio no painel.
+- **Cores verificadas.** As categorias se distinguem em qualquer par, inclusive para quem tem daltonismo, e o nome sempre acompanha a cor.
+- **TypeScript 6 e Prisma 7.** As versões seguintes ainda não funcionam com o lint do Next e com o cliente do Prisma.
+- **`overrides` no `package.json`.** O Prisma traz o `mysql2` e o `effect` em versões com falhas conhecidas. O projeto não usa MySQL, só força as versões corrigidas.
 
 ## Privacidade
 
