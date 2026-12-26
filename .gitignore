@@ -1,0 +1,31 @@
+# dependências e builds
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+src/generated/
+
+# testes
+coverage/
+test-results/
+playwright-report/
+
+# segredos: só o modelo entra no repositório
+.env*
+!.env.example
+
+# extratos bancários: nunca versionar dados reais.
+# Só entram os arquivos inventados da pasta examples/.
+*.[oO][fF][xX]
+*.[cC][sS][vV]
+!/examples/*.ofx
+!/examples/*.csv
+
+# sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+*.log

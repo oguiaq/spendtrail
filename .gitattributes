@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Os exemplos testam codificação e quebras de linha: o Git não pode alterá-los.
+/examples/*.ofx -text
+/examples/*.csv -text
