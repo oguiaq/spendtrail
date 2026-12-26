@@ -26,16 +26,17 @@ const PATTERNS: Record<AmountFormat, RegExp> = {
  * e quatro no Brasil e um vírgula dois três quatro no formato internacional.
  */
 export function parseCents(text: string, format: AmountFormat): ParseCentsResult {
-  // \s inclui o espaço não separável, comum em valores copiados de planilhas.
-  let digits = text.replace(/\s/g, "").replace(/\u2212/g, "-");
-  if (digits === "") return { ok: false, reason: "empty" };
+  // Alguns arquivos trazem o sinal de menos tipográfico ou um travessão.
+  const normalized = text.trim().replace(/[\u2212\u2013]/g, "-");
+  if (normalized === "") return { ok: false, reason: "empty" };
 
   // O sinal pode vir antes ou depois do símbolo: "-R$ 10,00" ou "R$ -10,00".
-  const prefix = /^([+-]?)(?:R\$)?([+-]?)/i.exec(digits);
+  // Espaço só é aceito aqui: em "10 50", juntar os números daria R$ 1.050,00.
+  const prefix = /^([+-]?)\s*(?:R\$\s*)?([+-]?)\s*/i.exec(normalized);
   const before = prefix?.[1] ?? "";
   const after = prefix?.[2] ?? "";
   if (before && after) return { ok: false, reason: "invalid" };
-  digits = digits.slice(prefix?.[0].length ?? 0);
+  const digits = normalized.slice(prefix?.[0].length ?? 0);
 
   const match = PATTERNS[format].exec(digits);
   if (!match) return { ok: false, reason: "invalid" };

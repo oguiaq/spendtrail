@@ -19,6 +19,9 @@ describe("parseCents no formato brasileiro", () => {
     ["R$ 45,90", 4_590],
     ["-R$ 45,90", -4_590],
     ["R$ -45,90", -4_590],
+    ["r$ 45,90", 4_590],
+    ["- 45,90", -4_590],
+    ["\u201345,90", -4_590],
     ["R$\u00a045,90", 4_590],
     ["\u221245,90", -4_590],
     ["  45,90  ", 4_590],
@@ -26,12 +29,22 @@ describe("parseCents no formato brasileiro", () => {
     expect(parseCents(text, "br")).toEqual({ ok: true, cents });
   });
 
-  it.each(["abc", "10,123", "12.34", "1.23,45", "1,2,3", "--10,00", "-R$ -10,00", "-", "10,00 D"])(
-    "recusa %j em vez de adivinhar",
-    (text) => {
-      expect(parseCents(text, "br")).toEqual({ ok: false, reason: "invalid" });
-    },
-  );
+  it.each([
+    "10 50",
+    "12 34,50",
+    "100 200,50",
+    "abc",
+    "10,123",
+    "12.34",
+    "1.23,45",
+    "1,2,3",
+    "--10,00",
+    "-R$ -10,00",
+    "-",
+    "10,00 D",
+  ])("recusa %j em vez de adivinhar", (text) => {
+    expect(parseCents(text, "br")).toEqual({ ok: false, reason: "invalid" });
+  });
 });
 
 describe("parseCents no formato internacional", () => {
@@ -84,5 +97,9 @@ describe("formatCents", () => {
 
   it("recusa frações de centavo", () => {
     expect(() => formatCents(10.5)).toThrow(RangeError);
+  });
+
+  it("recusa inteiros grandes demais para serem exatos", () => {
+    expect(() => formatCents(Number.MAX_SAFE_INTEGER + 1)).toThrow(RangeError);
   });
 });
