@@ -27,6 +27,19 @@ enum CategorySource {
 model Account {
   id           String        @id @default(cuid())
   name         String        @unique
+  imports      Import[]
+  transactions Transaction[]
+}
+
+/// Um arquivo importado. Apagar a importação apaga as transações dela.
+model Import {
+  id           String        @id @default(cuid())
+  accountId    String
+  account      Account       @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  fileName     String
+  /// Texto, e não enum: um formato novo não exige migração.
+  format       String
+  createdAt    DateTime      @default(now())
   transactions Transaction[]
 }
 
@@ -34,6 +47,8 @@ model Transaction {
   id             String         @id @default(cuid())
   accountId      String
   account        Account        @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  importId       String
+  import         Import         @relation(fields: [importId], references: [id], onDelete: Cascade)
   /// Só a data, sem hora: evita que o fuso horário mude a compra de dia.
   date           DateTime       @db.Date
   description    String
@@ -43,11 +58,17 @@ model Transaction {
   categorySource CategorySource @default(AUTO)
   /// Fora dos totais: transferência entre contas ou pagamento de fatura.
   ignored        Boolean        @default(false)
-  /// Impressão digital que impede importar a mesma transação duas vezes.
-  fingerprint    String
+  /// Descrição sem acento, caixa nem pontuação, usada para reconhecer repetições.
+  descriptionKey String
+  /// 1 para a primeira compra igual do dia, 2 para a segunda e assim por diante.
+  occurrence     Int
+  /// Identificador do banco (FITID do OFX). Serve de pista, porque há bancos que o repetem.
+  externalId     String?
   createdAt      DateTime       @default(now())
 
-  @@unique([accountId, fingerprint])
+  /// Impede importar a mesma transação duas vezes, mesmo com dois cliques seguidos.
+  @@unique([accountId, date, amountCents, descriptionKey, occurrence])
+  @@index([importId])
   @@index([date])
 }
 
