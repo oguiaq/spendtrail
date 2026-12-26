@@ -1,4 +1,6 @@
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import { shouldIgnore } from "@/core/categorize/ignore";
+import { categorize } from "@/core/categorize/rules";
 import {
   assignOccurrences,
   descriptionKey,
@@ -88,6 +90,7 @@ export async function saveImport(
     const selected = planImport(entries, existing).filter((_, index) => isChosen.has(index));
     if (selected.length === 0) throw new Error("Nenhuma transação foi escolhida.");
 
+    const rules = await tx.categoryRule.findMany({ orderBy: { createdAt: "desc" } });
     const { id: importId } = await tx.import.create({
       data: { accountId: account.id, fileName, format },
     });
@@ -99,6 +102,8 @@ export async function saveImport(
         description: entry.description,
         descriptionKey: descriptionKey(entry.description),
         amountCents: entry.amountCents,
+        category: entry.amountCents < 0 ? categorize(entry.description, rules) : "OUTROS",
+        ignored: shouldIgnore(entry.description),
         occurrence: entry.occurrence,
         externalId: entry.externalId ?? null,
       })),
